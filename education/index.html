@@ -78,7 +78,16 @@
   .tab-item.active { color: var(--gold); }
   .tab-indicator { position: absolute; bottom: -6px; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; opacity: 0; }
   .tab-item.active .tab-indicator { opacity: 1; }
-  @media(max-width: 768px) { .nav-links { display: none; } .edu-grid { grid-template-columns: 1fr; } }
+  @media(max-width: 768px) { 
+    .nav-links { display: none; } 
+    .footer-tabs { width: 95%; bottom: 10px; }
+    .edu-grid { grid-template-columns: 1fr; gap: 20px; }
+    .edu-card { padding: 30px; }
+    .edu-degree { font-size: 22px; }
+    .page-header { padding: 100px 20px 40px; }
+    .section { padding: 40px 20px 100px; }
+    .section-title { font-size: 36px; margin-bottom: 30px; }
+  }
 </style>
 </head>
 <body>

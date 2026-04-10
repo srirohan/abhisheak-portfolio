@@ -93,7 +93,14 @@
   .tab-item.active .tab-indicator { opacity: 1; }
   
   @media(max-width: 992px) { .projects-container { columns: 1; } }
-  @media(max-width: 768px) { .nav-links { display: none; } }
+  @media(max-width: 768px) { 
+    .nav-links { display: none; } 
+    .footer-tabs { width: 95%; bottom: 10px; }
+    .page-header { padding: 100px 20px 40px; }
+    .section { padding: 40px 20px 100px; }
+    .section-title { font-size: clamp(32px, 8vw, 48px); margin-bottom: 30px; }
+    .project-name { font-size: 20px; }
+  }
 </style>
 </head>
 <body>
