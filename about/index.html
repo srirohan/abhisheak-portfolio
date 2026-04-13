@@ -1,180 +1,524 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About | Abhishek Kumar Tiwari</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --gold: #C9A84C; --gold-light: #F0D080; --dark: #0A0A0F; --dark2: #111118; --dark3: #1A1A25; --teal: #2ABFBF; --teal-dim: #1a8080; --white: #F5F0E8; --gray: #8888A0; --nav-bg: rgba(10,10,15,0.8);
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--dark); color: var(--white); font-family: 'Rajdhani', sans-serif; overflow-x: hidden; cursor: none; padding-bottom: 80px; }
-  
-  .cursor { position: fixed; width: 12px; height: 12px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; transition: transform 0.1s; mix-blend-mode: difference; }
-  .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1.5px solid var(--gold); border-radius: 50%; pointer-events: none; z-index: 9998; transition: transform 0.15s ease, width 0.2s, height 0.2s; transform: translate(-50%, -50%); mix-blend-mode: difference; }
-  
-  /* Engineering Background */
-  .bg-overlay { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
-  .blueprint-grid {
-    position: absolute; inset: 0;
-    background-image: 
-      linear-gradient(to right, rgba(201,168,76,0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(201,168,76,0.04) 1px, transparent 1px);
-    background-size: 50px 50px;
-  }
-  .scanline {
-    position: absolute; top: -100%; left: 0; width: 100%; height: 2px;
-    background: linear-gradient(to right, transparent, var(--gold), transparent);
-    opacity: 0.1; box-shadow: 0 0 20px var(--gold);
-    animation: scan 12s linear infinite;
-  }
-  @keyframes scan { 0% { top: -10%; } 100% { top: 110%; } }
-  
-  body::before {
-    content: ''; position: fixed; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none; z-index: 9997; opacity: 0.4;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Abhishek Kumar Tiwari</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #F0D080;
+      --dark: #0A0A0F;
+      --dark2: #111118;
+      --dark3: #1A1A25;
+      --teal: #2ABFBF;
+      --teal-dim: #1a8080;
+      --white: #F5F0E8;
+      --gray: #8888A0;
+      --nav-bg: rgba(10, 10, 15, 0.8);
+    }
 
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 20px 40px;
-    display: flex; justify-content: space-between; align-items: center;
-    background: var(--nav-bg); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(201,168,76,0.1);
-  }
-  .nav-logo { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--gold); font-weight: 700; letter-spacing: 1px; }
-  .nav-links { display: flex; gap: 30px; list-style: none; }
-  .nav-links a { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--gray); text-decoration: none; transition: color 0.3s; text-transform: uppercase; }
-  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-  .page-header { background: rgba(17,17,24,0.6); padding: 120px 20px 60px; position: relative; overflow: hidden; border-bottom: 1px solid rgba(201,168,76,0.1); }
-  .section { padding: 60px 20px 100px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
-  .section-label { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 5px; color: var(--teal); margin-bottom: 16px; display: flex; align-items: center; gap: 14px; }
-  .section-label::before { content: ''; display: inline-block; width: 40px; height: 1px; background: var(--teal); }
-  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(32px, 5vw, 56px); font-weight: 700; color: var(--white); margin-bottom: 50px; line-height: 1.1; }
-  .section-title span { color: var(--gold); }
-  
-  /* Profile Card Enhanced */
-  .profile-container { position: relative; width: 100%; max-width: 450px; margin: 0 auto; }
-  .profile-image-wrap { 
-    width: 100%; aspect-ratio: 0.8; border: 1px solid rgba(201,168,76,0.3); border-radius: 4px; overflow: hidden; position: relative;
-    background: var(--dark2); box-shadow: 0 20px 40px rgba(0,0,0,0.5); transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  .profile-image-wrap:hover { transform: translateY(-10px); border-color: var(--gold); }
-  .profile-image-wrap img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; transition: all 0.5s; filter: grayscale(20%); }
-  .profile-image-wrap:hover img { opacity: 1; transform: scale(1.03); filter: grayscale(0%); }
-  .profile-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 60%, rgba(10,10,15,0.9)); z-index: 2; }
-  
-  .img-scan {
-    position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
-    background: linear-gradient(to right, transparent, rgba(201,168,76,0.2), transparent);
-    transform: skewX(-25deg); transition: 0s; z-index: 4;
-  }
-  .profile-image-wrap:hover .img-scan { animation: imgScan 1.5s infinite; }
-  @keyframes imgScan { 0% { left: -100%; } 100% { left: 150%; } }
+    html {
+      scroll-behavior: smooth;
+    }
 
-  .profile-info-card { 
-    position: absolute; bottom: 20px; left: 20px; right: 20px; z-index: 3; text-align: center;
-    background: rgba(26,26,37,0.8); backdrop-filter: blur(10px); padding: 20px; border: 1px solid rgba(201,168,76,0.2); border-radius: 2px;
-  }
-  .profile-name { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--gold); margin-bottom: 4px; }
-  .profile-title { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--teal); letter-spacing: 2px; }
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+      padding-bottom: 80px;
+    }
 
-  .footer-tabs { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 500px; background: rgba(26,26,37,0.9); backdrop-filter: blur(15px); border: 1px solid rgba(201,168,76,0.2); border-radius: 40px; display: flex; justify-content: space-around; align-items: center; padding: 12px 10px; z-index: 2000; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-  .tab-item { text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--gray); transition: all 0.3s; position: relative; flex: 1; }
-  .tab-icon { font-size: 18px; }
-  .tab-label { font-size: 9px; font-family: 'Space Mono', monospace; text-transform: uppercase; letter-spacing: 1px; }
-  .tab-item.active { color: var(--gold); }
-  .tab-indicator { position: absolute; bottom: -6px; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; opacity: 0; }
-  .tab-item.active .tab-indicator { opacity: 1; }
-  @media(max-width: 768px) { 
-    .nav-links { display: none; } 
-    .footer-tabs { width: 95%; bottom: 10px; }
-    .about-grid { grid-template-columns: 1fr !important; gap: 40px !important; } 
-    .profile-container { order: -1; margin-bottom: 20px; }
-    .page-header { padding: 100px 20px 40px; }
-    .section { padding: 40px 20px 100px; }
-    .section-title { font-size: 36px; margin-bottom: 30px; }
-  }
-</style>
+    .cursor {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.1s;
+      mix-blend-mode: difference;
+    }
+
+    .cursor-ring {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.15s ease, width 0.2s, height 0.2s;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+    }
+
+    /* Engineering Background */
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .blueprint-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(201, 168, 76, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(201, 168, 76, 0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    .scanline {
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0.1;
+      box-shadow: 0 0 20px var(--gold);
+      animation: scan 12s linear infinite;
+    }
+
+    @keyframes scan {
+      0% {
+        top: -10%;
+      }
+
+      100% {
+        top: 110%;
+      }
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9997;
+      opacity: 0.4;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.3s;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+    }
+
+    .page-header {
+      background: rgba(17, 17, 24, 0.6);
+      padding: 120px 20px 60px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+    }
+
+    .section {
+      padding: 60px 20px 100px;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 5px;
+      color: var(--teal);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 40px;
+      height: 1px;
+      background: var(--teal);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 50px;
+      line-height: 1.1;
+    }
+
+    .section-title span {
+      color: var(--gold);
+    }
+
+    /* Profile Card Enhanced */
+    .profile-container {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+
+    .profile-image-wrap {
+      width: 100%;
+      aspect-ratio: 0.8;
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      background: var(--dark2);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .profile-image-wrap:hover {
+      transform: translateY(-10px);
+      border-color: var(--gold);
+    }
+
+    .profile-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.9;
+      transition: all 0.5s;
+      filter: grayscale(20%);
+    }
+
+    .profile-image-wrap:hover img {
+      opacity: 1;
+      transform: scale(1.03);
+      filter: grayscale(0%);
+    }
+
+    .profile-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 60%, rgba(10, 10, 15, 0.9));
+      z-index: 2;
+    }
+
+    .img-scan {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(to right, transparent, rgba(201, 168, 76, 0.2), transparent);
+      transform: skewX(-25deg);
+      transition: 0s;
+      z-index: 4;
+    }
+
+    .profile-image-wrap:hover .img-scan {
+      animation: imgScan 1.5s infinite;
+    }
+
+    @keyframes imgScan {
+      0% {
+        left: -100%;
+      }
+
+      100% {
+        left: 150%;
+      }
+    }
+
+    .profile-info-card {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      z-index: 3;
+      text-align: center;
+      background: rgba(26, 26, 37, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      border-radius: 2px;
+    }
+
+    .profile-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .profile-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--teal);
+      letter-spacing: 2px;
+    }
+
+    .footer-tabs {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 500px;
+      background: rgba(26, 26, 37, 0.9);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      border-radius: 40px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 12px 10px;
+      z-index: 2000;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .tab-item {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--gray);
+      transition: all 0.3s;
+      position: relative;
+      flex: 1;
+    }
+
+    .tab-icon {
+      font-size: 18px;
+    }
+
+    .tab-label {
+      font-size: 9px;
+      font-family: 'Space Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .tab-item.active {
+      color: var(--gold);
+    }
+
+    .tab-indicator {
+      position: absolute;
+      bottom: -6px;
+      width: 4px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0;
+    }
+
+    .tab-item.active .tab-indicator {
+      opacity: 1;
+    }
+
+    @media(max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .footer-tabs {
+        width: 95%;
+        bottom: 10px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr !important;
+        gap: 40px !important;
+      }
+
+      .profile-container {
+        order: -1;
+        margin-bottom: 20px;
+      }
+
+      .page-header {
+        padding: 100px 20px 40px;
+      }
+
+      .section {
+        padding: 40px 20px 100px;
+      }
+
+      .section-title {
+        font-size: 36px;
+        margin-bottom: 30px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
 
-<div class="bg-overlay">
-  <div class="blueprint-grid"></div>
-  <div class="scanline"></div>
-</div>
+  <div class="bg-overlay">
+    <div class="blueprint-grid"></div>
+    <div class="scanline"></div>
+  </div>
 
-<nav>
-  <div class="nav-logo">AKT</div>
-  <ul class="nav-links">
-    <li><a href="../">Home</a></li>
-    <li><a href="./" class="active">About</a></li>
-    <li><a href="../experience/">Experience</a></li>
-    <li><a href="../skills/">Skills</a></li>
-    <li><a href="../projects/">Projects</a></li>
-    <li><a href="../education/">Education</a></li>
-    <li><a href="../contact/">Contact</a></li>
-  </ul>
-</nav>
+  <nav>
+    <div class="nav-logo">AKT</div>
+    <ul class="nav-links">
+      <li><a href="../">Home</a></li>
+      <li><a href="./" class="active">About</a></li>
+      <li><a href="../experience/">Experience</a></li>
+      <li><a href="../skills/">Skills</a></li>
+      <li><a href="../projects/">Projects</a></li>
+      <li><a href="../education/">Education</a></li>
+      <li><a href="../contact/">Contact</a></li>
+    </ul>
+  </nav>
 
-<header class="page-header">
+  <header class="page-header">
     <div style="max-width:1200px; margin:0 auto;">
-        <div class="section-label">LEVEL_01 [IDENTIFICATION]</div>
-        <h1 class="section-title">About <span>Me</span></h1>
+      <div class="section-label">LEVEL_01 [IDENTIFICATION]</div>
+      <h1 class="section-title">About <span>Me</span></h1>
     </div>
-</header>
+  </header>
 
-<div class="section">
-  <div style="display:grid; grid-template-columns:1fr 0.8fr; gap:80px; align-items:center;" class="about-grid">
-    <div>
-      <p style="font-size:20px; line-height:1.8; color:var(--white); margin-bottom:25px; font-family:'Playfair Display', serif;">
-        I'm <strong style="color:var(--gold);">Abhishek Kumar Tiwari</strong>, a dedicated professional in the field of <strong style="color:var(--teal);">Procurement & Supply Chain</strong>.
-      </p>
-      <p style="font-size:17px; line-height:1.9; color:#bbb; margin-bottom:20px;">
-        As a Procurement Manager at **Bootes Impex Tech Ltd**, I navigate the complexities of procurement with a focus on precision and reliability. My role involves managing the entire procurement lifecycle—from sourcing raw materials to overseeing vendor relationships for major projects.
-      </p>
-      <p style="font-size:17px; line-height:1.9; color:#999;">
-        I believe that a strong foundation is the key to any successful project. My expertise in SAP MM and technical sourcing allows me to optimize costs while maintaining the highest quality standards.
-      </p>
-      <div style="margin-top:40px; display:flex; gap:14px; flex-wrap:wrap;">
-        <div style="background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.3); padding:10px 22px; font-size:12px; color:var(--gold); letter-spacing:1px; border-radius:2px;">📍 PRAYAGRAJ, INDIA</div>
-        <div style="background:rgba(42,191,191,0.1); border:1px solid rgba(42,191,191,0.3); padding:10px 22px; font-size:12px; color:var(--teal); letter-spacing:1px; border-radius:2px;">🎓 MBA (MKT & FIN)</div>
-        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); padding:10px 22px; font-size:12px; color:#ccc; letter-spacing:1px; border-radius:2px;">💼 6+ YEARS EXPERIENCE</div>
-      </div>
-    </div>
-    <div class="profile-container">
-      <div class="profile-image-wrap">
-        <div class="img-scan"></div>
-        <div class="profile-overlay"></div>
-        <img src="../profile.jpg" alt="Abhishek Kumar Tiwari">
-        <div class="profile-info-card">
-            <div class="profile-name">Abhishek Kumar Tiwari</div>
-            <div class="profile-title">PROCUREMENT MANAGER</div>
-            <div style="margin-top:10px; font-size:11px; color:var(--gray); font-family:'Space Mono', monospace;">REFID: AKT-PE-98</div>
+  <div class="section">
+    <div style="display:grid; grid-template-columns:1fr 0.8fr; gap:80px; align-items:center;" class="about-grid">
+      <div>
+        <p
+          style="font-size:20px; line-height:1.8; color:var(--white); margin-bottom:25px; font-family:'Playfair Display', serif;">
+          I'm <strong style="color:var(--gold);">Abhishek Kumar Tiwari</strong>, a dedicated professional in the field
+          of <strong style="color:var(--teal);">Procurement & Supply Chain</strong>.
+        </p>
+        <p style="font-size:17px; line-height:1.9; color:#bbb; margin-bottom:20px;">
+          As a Procurement Manager at **Bootes Impex Tech Ltd**, I navigate the complexities of procurement with a focus
+          on precision and reliability. My role involves managing the entire procurement lifecycle—from sourcing raw
+          materials to overseeing vendor relationships for major projects.
+        </p>
+        <p style="font-size:17px; line-height:1.9; color:#999;">
+          I believe that a strong foundation is the key to any successful project. My expertise in SAP MM and technical
+          sourcing allows me to optimize costs while maintaining the highest quality standards.
+        </p>
+        <div style="margin-top:40px; display:flex; gap:14px; flex-wrap:wrap;">
+          <div
+            style="background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.3); padding:10px 22px; font-size:12px; color:var(--gold); letter-spacing:1px; border-radius:2px;">
+            📍 PRAYAGRAJ, INDIA</div>
+          <div
+            style="background:rgba(42,191,191,0.1); border:1px solid rgba(42,191,191,0.3); padding:10px 22px; font-size:12px; color:var(--teal); letter-spacing:1px; border-radius:2px;">
+            🎓 MBA (MKT & FIN)</div>
+          <div
+            style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); padding:10px 22px; font-size:12px; color:#ccc; letter-spacing:1px; border-radius:2px;">
+            💼 8+ YEARS EXPERIENCE</div>
         </div>
       </div>
-      <div style="position:absolute; top:-15px; right:-15px; width:80px; height:80px; border:1.5px solid var(--gold); opacity:0.3; z-index:-1;"></div>
-      <div style="position:absolute; bottom:-15px; left:-15px; width:80px; height:80px; border:1.5px solid var(--teal); opacity:0.3; z-index:-1;"></div>
+      <div class="profile-container">
+        <div class="profile-image-wrap">
+          <div class="img-scan"></div>
+          <div class="profile-overlay"></div>
+          <img src="../profile.jpg" alt="Abhishek Kumar Tiwari">
+          <div class="profile-info-card">
+            <div class="profile-name">Abhishek Kumar Tiwari</div>
+            <div class="profile-title">PROCUREMENT MANAGER</div>
+          </div>
+        </div>
+        <div
+          style="position:absolute; top:-15px; right:-15px; width:80px; height:80px; border:1.5px solid var(--gold); opacity:0.3; z-index:-1;">
+        </div>
+        <div
+          style="position:absolute; bottom:-15px; left:-15px; width:80px; height:80px; border:1.5px solid var(--teal); opacity:0.3; z-index:-1;">
+        </div>
+      </div>
     </div>
   </div>
-</div>
 
-<div class="footer-tabs">
-  <a href="../" class="tab-item"><div class="tab-icon">🏠</div><div class="tab-label">Home</div><div class="tab-indicator"></div></a>
-  <a href="./" class="tab-item active"><div class="tab-icon">👤</div><div class="tab-label">About</div><div class="tab-indicator"></div></a>
-  <a href="../experience/" class="tab-item"><div class="tab-icon">💼</div><div class="tab-label">Exp</div><div class="tab-indicator"></div></a>
-  <a href="../skills/" class="tab-item"><div class="tab-icon">⚡</div><div class="tab-label">Skills</div><div class="tab-indicator"></div></a>
-  <a href="../projects/" class="tab-item"><div class="tab-icon">🏗️</div><div class="tab-label">Work</div><div class="tab-indicator"></div></a>
-  <a href="../contact/" class="tab-item"><div class="tab-icon">✉️</div><div class="tab-label">Mail</div><div class="tab-indicator"></div></a>
-</div>
+  <div class="footer-tabs">
+    <a href="../" class="tab-item">
+      <div class="tab-icon">🏠</div>
+      <div class="tab-label">Home</div>
+      <div class="tab-indicator"></div>
+    </a>
+    <a href="./" class="tab-item active">
+      <div class="tab-icon">👤</div>
+      <div class="tab-label">About</div>
+      <div class="tab-indicator"></div>
+    </a>
+    <a href="../experience/" class="tab-item">
+      <div class="tab-icon">💼</div>
+      <div class="tab-label">Exp</div>
+      <div class="tab-indicator"></div>
+    </a>
+    <a href="../skills/" class="tab-item">
+      <div class="tab-icon">⚡</div>
+      <div class="tab-label">Skills</div>
+      <div class="tab-indicator"></div>
+    </a>
+    <a href="../projects/" class="tab-item">
+      <div class="tab-icon">🏗️</div>
+      <div class="tab-label">Work</div>
+      <div class="tab-indicator"></div>
+    </a>
+    <a href="../contact/" class="tab-item">
+      <div class="tab-icon">✉️</div>
+      <div class="tab-label">Mail</div>
+      <div class="tab-indicator"></div>
+    </a>
+  </div>
 
-<script>
-  const cursor = document.getElementById('cursor'); const ring = document.getElementById('cursorRing'); let mx = 0, my = 0, rx = 0, ry = 0; document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx - 6 + 'px'; cursor.style.top = my - 6 + 'px'; }); function animRing() { rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animRing); } animRing();
-</script>
+  <script>
+    const cursor = document.getElementById('cursor'); const ring = document.getElementById('cursorRing'); let mx = 0, my = 0, rx = 0, ry = 0; document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx - 6 + 'px'; cursor.style.top = my - 6 + 'px'; }); function animRing() { rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animRing); } animRing();
+  </script>
 </body>
+
 </html>
